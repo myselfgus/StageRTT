@@ -1,0 +1,49 @@
+/* Tipografia por função, escolhida pelo usuário em 19/11/2026. Vem depois do CSS do SettlerUI (:root:root vence o :root
+   do bundle; as regras de classe vêm depois das do bundle e da página).
+   Marca: Lexend (a do site), nome 200 e "Dr." 150, −0,065em · Título grande: Commissioner 300, 59 px (40 px no celular), −0,04em · Título do painel: Mulish 300,
+   18 px · Título do cartão: Mulish 500, 17 px · Subtítulo: Rethink Sans (o peso mais leve é 400), 12 px ·
+   Rótulo: Lexend 500, 11 px · Botão: Schibsted Grotesk 400, 11 px · Navegação: League Spartan 300, 13 px (ativo 500) ·
+   Texto: Nunito Sans 400, 14 px · Notas e listas: Lexend 600, 14 px · Legenda: Schibsted Grotesk 400, 11 px ·
+   Números (horários e valores): Familjen Grotesk 400, 13 px, −0,03em. */
+:root:root {
+  --font-display: "Lexend Marca", "Lexend", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Commissioner", ui-sans-serif, system-ui, sans-serif;
+  --font-emphasis: "Schibsted Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Nunito Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-body);
+  --font-mono: "Familjen Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --weight-medium: 500;
+  --weight-semibold: 500;
+}
+body { font-family: var(--font-body); font-weight: 400; }
+/* Marca */
+.quem .nome, .marca, [class*="font-[family-name:var(--font-display)]"] { font-family: var(--font-display); font-weight: 200; letter-spacing: -0.065em; }
+.marca-dr { font-weight: 150; color: #52525b; }
+/* Título grande */
+h1, .font-display { font-family: var(--font-serif); font-weight: 300; letter-spacing: -0.04em; }
+.font-display { font-size: clamp(2.5rem, 1.6rem + 3.4vw, 3.6875rem); line-height: 1.05; }
+/* Títulos do painel e do cartão */
+.fg-title, .painel-topo h2 { font-family: "Mulish", ui-sans-serif, system-ui, sans-serif; font-weight: 300; }
+.painel-topo h2 { font-size: 18px; }
+.cartao strong { font-family: "Mulish", ui-sans-serif, system-ui, sans-serif; font-weight: 500; font-size: 17px; line-height: 1.3; }
+/* Subtítulo (mês, primeira coluna das listas) */
+.cal-topo strong, .lista .p { font-family: "Rethink Sans", ui-sans-serif, system-ui, sans-serif; font-weight: 300; font-size: 12px; }
+/* Rótulo em caixa alta */
+.fg-eyebrow, .fg-field-label { font-family: "Lexend", ui-sans-serif, system-ui, sans-serif; font-weight: 500; font-size: 11px; }
+/* Botão */
+.fg-btn { font-family: "Schibsted Grotesk", ui-sans-serif, system-ui, sans-serif; font-weight: 400; font-size: 11px; }
+/* Navegação */
+.fg-nav-item { font-family: "League Spartan", ui-sans-serif, system-ui, sans-serif; font-weight: 300; font-size: 13px; }
+.fg-nav-item--active { font-weight: 500; }
+/* Texto */
+.boas-vindas .lead, .bolha { font-family: var(--font-body); font-weight: 400; font-size: 14px; }
+/* Notas e listas */
+.lista .s, .nota { font-family: "Lexend", ui-sans-serif, system-ui, sans-serif; font-weight: 600; font-size: 14px; }
+/* Legenda */
+.cartao span.s, .cal-grade .sem, .legenda, .fg-status, .fg-meta { font-family: "Schibsted Grotesk", ui-sans-serif, system-ui, sans-serif; font-weight: 400; font-size: 11px; }
+/* Números (horários e valores) */
+.lista .t, .total strong { font-family: var(--font-mono); font-weight: 400; font-size: 13px; letter-spacing: -0.03em; }
+/* Campos com 16 px no celular para o Safari do iPhone não dar zoom */
+@media (max-width: 767px) { .fg-input, .caixa textarea, input, textarea, select { font-size: 16px; } }
+/* Sala do RealtimeKit: o UI Kit usa uma fonte só, a desta variável */
+.meeting-stage rtk-meeting { --rtk-font-family: "Schibsted Grotesk", ui-sans-serif, system-ui, sans-serif; }

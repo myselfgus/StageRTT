@@ -1,0 +1,174 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:is(.dark *));
+
+/* ---------------------------------------------------------------------------
+   Design system — aligned with dr-page (cool monochrome + soft elevation).
+   Cloud Dancer-adjacent neutrals; healthcare-calm, not clinical cold.
+   --------------------------------------------------------------------------- */
+
+:root {
+  --background: oklch(0.99 0 0);
+  --foreground: oklch(0.15 0 0);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.15 0 0);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.15 0 0);
+  --primary: oklch(0.15 0 0);
+  --primary-foreground: oklch(0.99 0 0);
+  --secondary: oklch(0.95 0 0);
+  --secondary-foreground: oklch(0.15 0 0);
+  --muted: oklch(0.92 0 0);
+  --muted-foreground: oklch(0.5 0 0);
+  --accent: oklch(0.88 0 0);
+  --accent-foreground: oklch(0.15 0 0);
+  --destructive: oklch(0.577 0.245 27.325);
+  --destructive-foreground: oklch(0.985 0 0);
+  --border: oklch(0.88 0 0);
+  --input: oklch(0.88 0 0);
+  --ring: oklch(0.15 0 0);
+  --radius: 0.75rem;
+  --brand-whatsapp: #25d366;
+  --success: oklch(0.55 0.14 155);
+
+  --font-display: "DM Serif Display", ui-serif, Georgia, serif;
+  --font-serif: "Playfair Display", ui-serif, Georgia, serif;
+  --font-emphasis: "Lato", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Nunito", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Roboto Mono", ui-monospace, monospace;
+
+  --shadow-xs: 0 1px 2px rgba(26, 26, 26, 0.04);
+  --shadow-sm: 0 1px 2px rgba(26, 26, 26, 0.05), 0 2px 6px rgba(26, 26, 26, 0.04);
+  --shadow-md: 0 2px 4px rgba(26, 26, 26, 0.05), 0 6px 16px rgba(26, 26, 26, 0.06);
+  --shadow-card: 0 1px 2px rgba(26, 26, 26, 0.04), 0 8px 24px rgba(26, 26, 26, 0.06);
+  --shadow-card-hover: 0 4px 8px rgba(26, 26, 26, 0.05), 0 12px 32px rgba(26, 26, 26, 0.08);
+}
+
+@theme inline {
+  --font-sans: var(--font-sans);
+  --font-serif: var(--font-serif);
+  --font-display: var(--font-display);
+  --font-emphasis: var(--font-emphasis);
+  --font-mono: var(--font-mono);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-success: var(--success);
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.25rem;
+  --radius-2xl: 1.5rem;
+  --shadow-card: var(--shadow-card);
+  --shadow-card-hover: var(--shadow-card-hover);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html,
+  body,
+  #root {
+    min-height: 100%;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: var(--font-sans);
+    background-image:
+      radial-gradient(ellipse 80% 50% at 50% -20%, oklch(0.96 0.01 80 / 0.7), transparent),
+      radial-gradient(ellipse 40% 30% at 100% 0%, oklch(0.97 0.01 200 / 0.4), transparent);
+  }
+
+  strong,
+  b {
+    font-family: var(--font-emphasis);
+    font-weight: 600;
+  }
+}
+
+@utility font-display {
+  font-family: var(--font-display), ui-serif, Georgia, serif;
+}
+
+@utility font-serif {
+  font-family: var(--font-serif), ui-serif, Georgia, serif;
+}
+
+@utility font-emphasis {
+  font-family: var(--font-emphasis), ui-sans-serif, system-ui, sans-serif;
+}
+
+@utility font-mono {
+  font-family: var(--font-mono), ui-monospace, monospace;
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.animate-fade-up {
+  animation: fade-up 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animation-delay-150 {
+  animation-delay: 150ms;
+}
+.animation-delay-300 {
+  animation-delay: 300ms;
+}
+
+/* RealtimeKit meeting fills remaining viewport under chrome when active */
+.meeting-stage {
+  height: calc(100dvh - 4rem);
+  min-height: 480px;
+}
+
+.meeting-stage rtk-meeting,
+.meeting-stage > div {
+  height: 100%;
+  width: 100%;
+}
+
+/* Com a sala aberta, a página tem exatamente a altura da tela: topo, faixa da sala e a sala ocupando o resto.
+   Antes a sala tinha 100dvh − 4rem e não descontava a faixa "Paciente · sala"; no celular a barra de controles
+   (microfone, câmera, sair) ficava abaixo da tela. */
+@supports selector(:has(*)) {
+  .app-shell:has(.meeting-stage) { height: 100dvh; min-height: 0; overflow: hidden; }
+  .app-shell:has(.meeting-stage) > footer { display: none; }
+  .app-shell:has(.meeting-stage) > main,
+  .app-shell:has(.meeting-stage) > main > .flex-1 { min-height: 0; }
+  .meeting-stage { flex: 1 1 0; height: auto; min-height: 0; }
+}
+
+/* Ícones (src/lib/icones.tsx, Nucleo UI e Solar): só preenchimento, na cor do texto. Os da sala (src/lib/rtk-icones.ts)
+   ficam no shadow DOM do UI Kit e trocam por pacote (useIconesRtk), não por este CSS. */
+svg.ic { stroke: none; }
+/* Troca dos conjuntos: <html data-icones="solar"> mostra o Solar; sem o atributo, o Nucleo (botão .bt-icones no topo). */
+html:not([data-icones="solar"]) .ic-so,
+html[data-icones="solar"] .ic-nu { display: none; }

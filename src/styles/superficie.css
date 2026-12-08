@@ -1,0 +1,90 @@
+/* Superfície das páginas (21/11/2026), por cima do SettlerUI e da tipografia: cinza zinco neutro (sem o tom azulado do
+   SettlerUI), sombra em três níveis e botões lisos.
+   Nível 0 · informação (painel que não é clicável, calendário, resumo, campo): branco, borda fina, sem sombra.
+   Nível 1 · clicável (cartão que é botão ou link): vidro branco com sombra levíssima; com o cursor sobe 3 px, borda
+   branca e sombra mais longa; no toque afunda, com sombra por dentro.
+   Nível 2 · por cima da página (painel lateral, folha, menu, janela): sombra grande.
+   Botões: principal grafite, secundário branco com borda, discreto sem fundo — sem relevo. */
+:root:root {
+  --zinco-50: #fafafa; --zinco-100: #f4f4f5; --zinco-200: #e4e4e7; --zinco-300: #d4d4d8; --zinco-400: #a1a1aa;
+  --zinco-500: #71717a; --zinco-700: #3f3f46; --zinco-800: #27272a; --zinco-900: #18181b;
+  --tint-1: var(--zinco-50); --tint-2: var(--zinco-100); --tint-3: var(--zinco-100); --tint-4: var(--zinco-200);
+  --tint-line: var(--zinco-200); --surface-line-strong: var(--zinco-300);
+  --border: var(--zinco-200); --input: var(--zinco-200); --ring: var(--zinco-400);
+  --sombra-1: 0 0 0 0.5px rgb(24 24 27 / 0.06), 0 1px 3px rgb(24 24 27 / 0.05);
+  --sombra-1-cursor: 0 0 0 0.5px rgb(24 24 27 / 0.04), 0 6px 14px rgb(24 24 27 / 0.06), 0 14px 32px rgb(24 24 27 / 0.08);
+  --sombra-2: 0 0 0 1px rgb(24 24 27 / 0.05), 0 16px 40px rgb(24 24 27 / 0.12);
+  --foco: 0 0 0 3px rgb(24 24 27 / 0.08);
+  --shadow-panel: var(--sombra-1); --shadow-panel-hover: var(--sombra-1-cursor); --shadow-panel-selected: var(--sombra-1-cursor);
+  --shadow-card: var(--sombra-1); --shadow-card-hover: var(--sombra-1-cursor);
+  --shadow-neo: var(--sombra-1); --shadow-neo-hover: var(--sombra-1-cursor); --shadow-recessed: none;
+  --shadow-overlay: var(--sombra-2); --shadow-glass: var(--sombra-2); --shadow-glass-sm: var(--sombra-2); --shadow-float: var(--sombra-2);
+  --shadow-xs: 0 1px 2px rgb(24 24 27 / 0.05); --shadow-sm: 0 1px 2px rgb(24 24 27 / 0.05);
+  --shadow-md: var(--sombra-1); --shadow-lg: var(--sombra-2); --shadow-xl: var(--sombra-2);
+}
+
+/* Nível 0 */
+:root:root :is(div, section, article, aside, form, li).fg-panel,
+:root:root :is(div, section, article, aside, form, li).fg-panel:hover {
+  background: #fff; -webkit-backdrop-filter: none; backdrop-filter: none;
+  border: 1px solid var(--zinco-200); box-shadow: none; transform: none;
+}
+
+/* Nível 1 */
+:root:root :is(button, a).fg-panel {
+  background: rgb(255 255 255 / 0.72); -webkit-backdrop-filter: blur(14px) saturate(1.2); backdrop-filter: blur(14px) saturate(1.2);
+  border: 1px solid rgb(255 255 255 / 0.9); box-shadow: var(--sombra-1); color: inherit;
+  transition: transform 0.22s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.22s, background 0.22s, border-color 0.22s;
+}
+:root:root :is(button, a).fg-panel:hover {
+  transform: translateY(-3px); border-color: #fff; background: rgb(255 255 255 / 0.9); box-shadow: var(--sombra-1-cursor);
+}
+:root:root :is(button, a).fg-panel:active {
+  transform: scale(0.99); border-color: #fff; background: #fafafa; box-shadow: none;
+}
+:root:root :is(button, a).fg-panel:focus-visible { outline: none; box-shadow: var(--sombra-1), 0 0 0 3px rgb(24 24 27 / 0.18); }
+@media (prefers-reduced-motion: reduce) {
+  :root:root :is(button, a).fg-panel, :root:root :is(button, a).fg-panel:hover, :root:root :is(button, a).fg-panel:active { transform: none; }
+}
+
+/* Nível 2 */
+:root:root :is([role="dialog"], dialog).fg-panel { background: #fff; border: 1px solid var(--zinco-200); box-shadow: var(--sombra-2); }
+
+/* Botões */
+:root:root .fg-btn.fg-btn { box-shadow: none !important; text-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; transition: background 0.15s, border-color 0.15s, color 0.15s; }
+:root:root .fg-btn:is(.fg-btn--default, .fg-btn--graphite) { background: var(--zinco-800); color: var(--zinco-50); border-color: transparent; }
+:root:root .fg-btn:is(.fg-btn--default, .fg-btn--graphite) svg { color: var(--zinco-50); }
+:root:root .fg-btn:is(.fg-btn--default, .fg-btn--graphite):hover { background: var(--zinco-700); }
+:root:root .fg-btn:is(.fg-btn--default, .fg-btn--graphite):active { background: var(--zinco-900); }
+:root:root .fg-btn:is(.fg-btn--default, .fg-btn--graphite):disabled { background: var(--zinco-300); color: #fff; }
+:root:root .fg-btn.fg-btn--outline { background: #fff; border: 1px solid var(--zinco-200); color: #0a0a0a; }
+:root:root .fg-btn.fg-btn--outline:hover { background: var(--zinco-100); border-color: var(--zinco-300); }
+:root:root .fg-btn.fg-btn--outline:active { background: var(--zinco-200); }
+:root:root .fg-btn.fg-btn--ghost { background: transparent; border-color: transparent; }
+:root:root .fg-btn.fg-btn--ghost:hover { background: var(--zinco-100); }
+:root:root .fg-btn.fg-btn--ghost:active { background: var(--zinco-200); }
+:root:root .fg-btn.fg-btn:focus-visible { outline: 2px solid var(--zinco-400); outline-offset: 2px; }
+
+/* Campos e caixa de mensagem */
+:root:root .fg-input.fg-input { background: #fff; border: 1px solid var(--zinco-200); box-shadow: none; }
+:root:root .fg-input.fg-input:focus-visible, :root:root .fg-input.fg-input:focus { border-color: var(--zinco-500); box-shadow: var(--foco); outline: none; }
+:root:root .fg-composer-box.fg-composer-box { background: #fff; border: 1px solid var(--zinco-200); box-shadow: var(--sombra-1); -webkit-backdrop-filter: none; backdrop-filter: none; }
+:root:root .fg-composer-box.fg-composer-box:focus-within { border-color: var(--zinco-500); box-shadow: var(--foco); }
+
+/* Navegação, chips e grupos */
+:root:root .fg-nav-item.fg-nav-item { box-shadow: none; }
+:root:root .fg-nav-item.fg-nav-item:hover { background: var(--zinco-100); }
+:root:root .fg-nav-item.fg-nav-item--active, :root:root .fg-nav-item.fg-nav-item--active:hover { background: var(--zinco-100); box-shadow: none; }
+:root:root .fg-chip.fg-chip { background: #fff; border: 1px solid var(--zinco-200); box-shadow: none; }
+:root:root .fg-toggle-group.fg-toggle-group { background: var(--zinco-100); box-shadow: none; }
+
+/* Páginas em React: cartões e seções com as classes de sombra do Tailwind (shadow-card, hover:shadow-card-hover). */
+:root:root :is(div, section, article, aside, form, li, ul).shadow-card,
+:root:root :is(div, section, article, aside, form, li, ul).shadow-card:hover { box-shadow: none; border-color: var(--zinco-200); }
+:root:root :is(button, a).shadow-card {
+  background: rgb(255 255 255 / 0.72); -webkit-backdrop-filter: blur(14px) saturate(1.2); backdrop-filter: blur(14px) saturate(1.2);
+  border-color: rgb(255 255 255 / 0.9); box-shadow: var(--sombra-1);
+  transition: transform 0.22s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.22s, background 0.22s, border-color 0.22s;
+}
+:root:root :is(button, a).shadow-card:hover { transform: translateY(-3px); border-color: #fff; background: rgb(255 255 255 / 0.9); box-shadow: var(--sombra-1-cursor); }
+:root:root :is(button, a).shadow-card:active { transform: scale(0.99); border-color: #fff; background: #fafafa; box-shadow: none; }

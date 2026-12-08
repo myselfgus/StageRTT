@@ -1,0 +1,59 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "dr-teleconsulta",
+  "main": "worker/index.ts",
+  "compatibility_date": "2025-11-06",
+  "compatibility_flags": ["nodejs_compat"],
+  "account_id": "definido-na-implantacao",
+  "routes": [
+    { "pattern": "tele.exemplo.com", "custom_domain": true }
+  ],
+  "assets": {
+    "directory": "./dist/client",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    // Worker must run first so `/` can require doctor OIDC before SPA HTML.
+    "run_worker_first": true
+  },
+  "services": [
+    {
+      "binding": "AGENDA",
+      "service": "dr-agenda"
+    },
+    {
+      // Sala fixa + participante persistente do paciente cadastrado
+      "binding": "CLIENTES",
+      "service": "dr-clientes",
+      "entrypoint": "ClientesRPC"
+    }
+  ],
+  // Secrets (wrangler secret put — não versionar):
+  //   CLOUDFLARE_API_EMAIL, CLOUDFLARE_API_TOKEN
+  //   R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY
+  //   OIDC_CLIENT_SECRET, SESSION_SECRET
+  //   INTERNAL_API_SECRET (shared with dr-agenda)
+  "vars": {
+    "CLOUDFLARE_ACCOUNT_ID": "definido-na-implantacao",
+    "REALTIMEKIT_APP_ID": "e3ef9861-bf35-41bd-aa06-a36f0a86ad86",
+    "HOST_PRESET": "Monochro",
+    "PARTICIPANT_PRESET": "Monochro_patient",
+    "RECORD_ON_START": "false",
+    "TRANSCRIPTION_LANGUAGE": "pt",
+    "R2_RECORDINGS_BUCKET": "audiocalls",
+    "R2_RECORDINGS_PATH": "teleconsulta",
+    "SITE_NAME": "Dr. Gustavo Mendes e Silva — Teleconsulta",
+    // Cloudflare Access OIDC (mesmo app SaaS do inbox-audio / dr-admin)
+    "OIDC_ISSUER": "https://voither.cloudflareaccess.com/cdn-cgi/access/sso/oidc/4998bbf954cfa3b01b363f77a618f7124aa0559cc0838cce2a5e0bf239961d0c",
+    "OIDC_CLIENT_ID": "4998bbf954cfa3b01b363f77a618f7124aa0559cc0838cce2a5e0bf239961d0c",
+    "REDIRECT_URI": "https://tele.exemplo.com/auth/callback",
+    "ALLOWED_EMAIL": "1@exemplo.org,medico.1@example.com",
+    // Self-hosted Access app "Teleconsulta — doctor console"
+    "ACCESS_TEAM_DOMAIN": "voither.cloudflareaccess.com",
+    "ACCESS_AUD": "definido-na-implantacao",
+    "PUBLIC_BASE_URL": "https://tele.exemplo.com"
+  },
+  "observability": {
+    "enabled": true
+  },
+  "send_metrics": false
+}

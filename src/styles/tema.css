@@ -1,0 +1,5 @@
+/* Tipografia das páginas sobre o SettlerUI (importado depois de settlerui.css): fontes em fontes.css, papéis em
+   tipografia.css (mesmo arquivo do doctor e do paciente). */
+@import "./fontes.css";
+@import "./tipografia.css";
+@import "./superficie.css";

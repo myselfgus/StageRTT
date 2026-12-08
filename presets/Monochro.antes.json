@@ -1,0 +1,36 @@
+{
+  "id": "f3b9a222-30d7-401f-889e-d84e46b4b836",
+  "name": "Monochro",
+  "ui": {
+    "design_tokens": {
+      "border_radius": "rounded",
+      "border_width": "thin",
+      "colors": {
+        "brand": {
+          "300": "#ebebeb",
+          "400": "#ebebeb",
+          "500": "#ebebeb",
+          "600": "#ebebeb",
+          "700": "#ebebeb"
+        },
+        "background": {
+          "600": "#c2c2c2",
+          "700": "#ebebeb",
+          "800": "#ebebeb",
+          "900": "#ffffff",
+          "1000": "#ffffff"
+        },
+        "danger": "#FF414D",
+        "success": "# 35F2B3",
+        "text_on_brand": "#858585",
+        "text": "#000000",
+        "video_bg": "#263e0f",
+        "warning": "#FFC300"
+      },
+      "logo": "https://imagedelivery.net/ZSVIzNe6GQZrE_DQQqHAyw/7e2a0920-6d10-44c9-2b75-2d02dbb03900/public",
+      "spacing_base": 4,
+      "theme": "dark"
+    },
+    "config_diff": {}
+  }
+}

@@ -1,5 +1,15 @@
 <p align="center">
-  <img src="docs/marca/plataforma.svg" alt="Plataforma" width="420">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/marca/voither-fina-escuro.svg">
+    <img src="docs/marca/voither-fina.svg" alt="Voither" width="240">
+  </picture>
+</p>
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/marca/modulos-escuro.svg">
+    <img src="docs/marca/modulos.svg" alt="Módulos da Voither: Praticien, Utente, Kalender, Ambiance, Sema, Apotheca, Ward e Polypress" width="420">
+  </picture>
 </p>
 
 <h1 align="center">RTT · a sala de vídeo da teleconsulta</h1>
@@ -26,6 +36,7 @@ Quatro regras orientam o código:
 
 ## Sumário
 
+- [Na Voither](#na-voither)
 - [Arquitetura](#arquitetura)
 - [Como o paciente entra](#como-o-paciente-entra)
 - [O portão da sala](#o-portão-da-sala)
@@ -39,10 +50,53 @@ Quatro regras orientam o código:
 - [Pontos de acesso](#pontos-de-acesso)
 - [Ligações com a plataforma](#ligações-com-a-plataforma)
 - [Segurança e privacidade](#segurança-e-privacidade)
+- [Recursos e dados](#recursos-e-dados)
 - [Tecnologia](#tecnologia)
+- [Comandos](#comandos)
 - [Estrutura do repositório](#estrutura-do-repositório)
 - [Testes](#testes)
+- [Sobre esta cópia pública](#sobre-esta-cópia-pública)
 - [Autoria](#autoria)
+
+## Na Voither
+
+A **Voither** é a plataforma. Cada módulo dela tem um nome, um ícone e uma cor. Este repositório (Worker `dr-teleconsulta`) é infraestrutura comum aos módulos.
+
+| | Módulo | Papel | Cor | Código público |
+|---|---|---|---|---|
+| <img src="docs/marca/praticien.svg" alt="" height="22"> | Voither Praticien | médico | esmeralda `#00764F` | [StagePraticien](https://github.com/myselfgus/StagePraticien) |
+| <img src="docs/marca/utente.svg" alt="" height="22"> | Voither Utente | paciente | safira `#3A58C3` | [WorkerPatientAgent](https://github.com/myselfgus/WorkerPatientAgent) |
+| <img src="docs/marca/kalender.svg" alt="" height="22"> | Voither Kalender | agenda | água-marinha `#008399` | [StageSchedular](https://github.com/myselfgus/StageSchedular) |
+| <img src="docs/marca/ambiance.svg" alt="" height="22"> | Voither Ambiance | consulta | rubi `#AF283D` | [StageAmbiance](https://github.com/myselfgus/StageAmbiance), [WorkerScribeMeetings](https://github.com/myselfgus/WorkerScribeMeetings) |
+| <img src="docs/marca/sema.svg" alt="" height="22"> | Voither Sema | linguagem | ametista `#7945AB` | [StageSemiolex](https://github.com/myselfgus/StageSemiolex) |
+| <img src="docs/marca/apotheca.svg" alt="" height="22"> | Voither Apotheca | prescrição | topázio `#AB7306` | [apotheca](https://github.com/myselfgus/apotheca) |
+| <img src="docs/marca/ward.svg" alt="" height="22"> | Voither Ward | gestão | cornalina `#B64E10` | — |
+| <img src="docs/marca/polypress.svg" alt="" height="22"> | Voither Polypress | mídia | turmalina `#A8347F` | [WorkerMultimodalMedia](https://github.com/myselfgus/WorkerMultimodalMedia) |
+
+Infraestrutura comum aos módulos: [WorkerDevelopWorker](https://github.com/myselfgus/WorkerDevelopWorker), [UsersAccessEntrance](https://github.com/myselfgus/UsersAccessEntrance), [TrainingNewTrainees](https://github.com/myselfgus/TrainingNewTrainees), [LinguisticClinicalCorpus](https://github.com/myselfgus/LinguisticClinicalCorpus), [StageRTT](https://github.com/myselfgus/StageRTT), [StageMCP](https://github.com/myselfgus/StageMCP).
+
+### Com quem este serviço conversa
+
+```mermaid
+flowchart LR
+  n_dr_teleconsulta(["RTT<br/>dr-teleconsulta"])
+  n_dr_agenda["Voither Kalender<br/>dr-agenda"]:::kalender
+  n_dr_clientes["Voither Utente<br/>dr-clientes"]:::utente
+  n_s_ambiance["Voither Ambiance<br/>s-ambiance"]:::ambiance
+  n_dr_doctor["Voither Praticien<br/>dr-doctor"]:::praticien
+  n_dr_teleconsulta -->|"fetch"| n_dr_agenda
+  n_dr_teleconsulta -->|"ClientesRPC"| n_dr_clientes
+  n_s_ambiance -->|"TeleconsultaRPC"| n_dr_teleconsulta
+  n_dr_agenda -->|"fetch"| n_dr_teleconsulta
+  n_dr_doctor -->|"TeleconsultaRPC"| n_dr_teleconsulta
+  classDef praticien stroke:#00764F,stroke-width:2px
+  classDef utente stroke:#3A58C3,stroke-width:2px
+  classDef kalender stroke:#008399,stroke-width:2px
+  classDef ambiance stroke:#AF283D,stroke-width:2px
+  style n_dr_teleconsulta stroke-width:4px
+```
+
+As setas vêm das ligações de serviço declaradas no `wrangler.jsonc` deste repositório e dos outros repositórios públicos da Voither. O rótulo da seta é o ponto de entrada chamado (`fetch` quando a chamada é HTTP).
 
 ## Arquitetura
 
@@ -63,8 +117,8 @@ flowchart LR
     end
 
     RTK["Cloudflare RealtimeKit<br/>salas, participantes, gravação"]
-    AG["Schedular<br/>a sala pode abrir?"]
-    CL["Usager<br/>sala fixa e conferência"]
+    AG["Kalender<br/>a sala pode abrir?"]
+    CL["Utente<br/>sala fixa e conferência"]
     R2[("R2<br/>gravações")]
     AMB["Ambiance e Praticien"]
 
@@ -93,8 +147,8 @@ sequenceDiagram
     autonumber
     actor P as Paciente
     participant T as RTT
-    participant C as Usager
-    participant A as Schedular
+    participant C as Utente
+    participant A as Kalender
     participant R as RealtimeKit
 
     P->>T: abre /sala/nome-da-sala
@@ -168,7 +222,7 @@ Enquanto espera, a página consulta `GET /api/meetings/:id/access` a cada 10 seg
 
 Cada paciente tem uma sala própria, com endereço estável (`/sala/<nome>`). O médico abre a mesma sala em `/host/<nome>`. O paciente não recebe um link novo a cada consulta.
 
-O endereço por nome é fácil de adivinhar, então ele não abre a sala sozinho. Antes, o paciente confere **um dado do cadastro**, que o Usager escolhe entre CPF, data de nascimento, CEP e nome completo. O RTT não vê o cadastro: envia o valor digitado e recebe apenas "confere" ou "não confere". Erros seguidos bloqueiam novas tentativas por 15 minutos. Quando confere, o navegador recebe um cookie assinado (HMAC) que liga aquele nome àquela sala por 12 horas.
+O endereço por nome é fácil de adivinhar, então ele não abre a sala sozinho. Antes, o paciente confere **um dado do cadastro**, que o Utente escolhe entre CPF, data de nascimento, CEP e nome completo. O RTT não vê o cadastro: envia o valor digitado e recebe apenas "confere" ou "não confere". Erros seguidos bloqueiam novas tentativas por 15 minutos. Quando confere, o navegador recebe um cookie assinado (HMAC) que liga aquele nome àquela sala por 12 horas.
 
 Links antigos, no formato `/sala/<identificador da sala>`, continuam funcionando e passam pelo mesmo portão da agenda.
 
@@ -313,8 +367,8 @@ Entrada por service binding. Não tem rota pública: a confiança é o próprio 
 
 | Serviço | Sentido | Para quê |
 |---|---|---|
-| [Schedular](https://github.com/myselfgus/StageSchedular) | RTT chama e é chamado | o portão da sala, o aviso de entrada do paciente, as sessões ativas; a agenda pede salas avulsas |
-| [Usager](https://github.com/myselfgus/StageUsager) | RTT chama | sala fixa do paciente, conferência por dado do cadastro, token do paciente |
+| [Kalender](https://github.com/myselfgus/StageSchedular) | RTT chama e é chamado | o portão da sala, o aviso de entrada do paciente, as sessões ativas; a agenda pede salas avulsas |
+| [Utente](https://github.com/myselfgus/StageUsager) | RTT chama | sala fixa do paciente, conferência por dado do cadastro, token do paciente |
 | [Ambiance](https://github.com/myselfgus/StageAmbiance) | chama o RTT | entrar como médico, gravar e encerrar a consulta por vídeo |
 | [Praticien](https://github.com/myselfgus/StagePraticien) | chama o RTT | o agente do médico cria e consulta salas |
 | [Transcribe Meeting](https://github.com/myselfgus/WorkerTranscribeMeeting) | indireto | recolhe do R2 as gravações para transcrever |
@@ -331,6 +385,20 @@ Entrada por service binding. Não tem rota pública: a confiança é o próprio 
 - **Sem conteúdo clínico.** O Worker não tem banco. Gravação e transcrição seguem para os serviços que cuidam delas. A rota pública de situação da sala não expõe dados do paciente além do título do horário.
 - **Identificadores validados.** O identificador da sala e o nome da sala passam por expressão regular antes de qualquer uso.
 
+## Recursos e dados
+
+Onde este Worker guarda dados e o que ele usa da Cloudflare, lido do `wrangler.jsonc`.
+
+```mermaid
+flowchart LR
+  W(["Worker<br/>dr-teleconsulta"])
+  W --- r1["Arquivos estáticos"]
+```
+
+| Recurso | Nome | Binding |
+|---|---|---|
+| Arquivos estáticos | — | — |
+
 ## Tecnologia
 
 | Camada | Uso |
@@ -343,6 +411,20 @@ Entrada por service binding. Não tem rota pública: a confiança é o próprio 
 | R2 | destino das gravações |
 | zod | validação da entrada |
 | Vite e Tailwind | construção e estilo da página |
+
+## Comandos
+
+| Comando | O que roda |
+|---|---|
+| `npm run dev` | `vite` |
+| `npm run build` | `tsc --noEmit -p tsconfig.json && tsc --noEmit -p tsconfig.worker.json && vite build` |
+| `npm run preview` | `pnpm run build && wrangler dev` |
+| `npm run deploy` | `pnpm run build && wrangler deploy` |
+| `npm run cf-typegen` | `wrangler types` |
+| `npm run typecheck` | `tsc --noEmit -p tsconfig.json && tsc --noEmit -p tsconfig.worker.json` |
+| `npm run test` | `node --experimental-strip-types --test tests/*.test.ts` |
+
+Nesta cópia, os endereços e identificadores do `wrangler.jsonc` são exemplos. Para publicar, é preciso trocar pelos da própria conta Cloudflare.
 
 ## Estrutura do repositório
 
@@ -365,6 +447,13 @@ tests/             testes das regras
 ## Testes
 
 `pnpm test` roda os testes com o executor nativo do Node. Como as regras não têm imports, elas são testadas sem simular rede: a ordem do portão da sala (verificação, médico, sala, pagamento), a validação da resposta da agenda, a gravação única com pedidos simultâneos e com recusa da API, o encerramento com gravações esquecidas e a leitura paginada das salas.
+
+## Sobre esta cópia pública
+
+- **Estado do código:** igual ao da fonte em 05/12/2026 (commit `7b10da6` da fonte).
+- **O que muda em relação à fonte:** 8 arquivos, em que endereços e identificadores de implantação foram trocados por exemplos. Os outros arquivos de código são idênticos, um a um.
+- **O que não vem:** as notas internas de desenvolvimento e o histórico de commits, que ficam na fonte.
+- **Uso:** público para leitura; todos os direitos reservados. Veja [LICENSE](LICENSE).
 
 ## Autoria
 
